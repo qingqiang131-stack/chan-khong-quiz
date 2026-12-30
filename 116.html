@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>真空技術 116 題</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       主題變數：亮白（預設）、米黃、深色
+       ========================================================================= */
+    :root {
+      --bg-page: #f3f6fb;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-bar: rgba(255, 255, 255, 0.9);
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --correct-text: #15803d;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --wrong-text: #b91c1c;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --warn-text: #92400e;
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --shadow-card: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-bar: 0 -4px 14px rgba(15, 23, 42, 0.06);
+
+      /* 字體大小（預設：大） */
+      --stem-size: 19px;
+      --opt-size: 17px;
+    }
+
+    html[data-theme="paper"] {
+      --bg-page: #f7f1e3;
+      --bg-card: #fffdf7;
+      --bg-subtle: #f2ead8;
+      --bg-bar: rgba(255, 253, 247, 0.92);
+      --border: #e2d8c3;
+      --border-strong: #cbbba0;
+      --text: #2c2419;
+      --text-sub: #4d4030;
+      --text-muted: #705f4a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #ebf2fc;
+      --accent-border: #b6cef0;
+      --correct-text: #15803d;
+      --correct-bg: #dcfce7;
+      --correct-border: #22c55e;
+      --wrong-text: #b91c1c;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #ef4444;
+      --warn-text: #7c2d12;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #0f172a;
+      --bg-card: #1e293b;
+      --bg-subtle: #0f172a;
+      --bg-bar: rgba(30, 41, 59, 0.92);
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --accent-border: #3b82f6;
+      --correct-text: #86efac;
+      --correct-bg: rgba(34, 197, 94, 0.18);
+      --correct-border: #22c55e;
+      --wrong-text: #fca5a5;
+      --wrong-bg: rgba(239, 68, 68, 0.18);
+      --wrong-border: #ef4444;
+      --warn-text: #fde68a;
+      --warn-bg: rgba(245, 158, 11, 0.18);
+      --warn-border: #f59e0b;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-bar: 0 -4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    html[data-size="sm"] {
+      --stem-size: 16px;
+      --opt-size: 15px;
+    }
+    html[data-size="lg"] {
+      --stem-size: 19px;
+      --opt-size: 17px;
+    }
+    html[data-size="xl"] {
+      --stem-size: 22px;
+      --opt-size: 19px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* =========================================================================
+       頂部精簡導覽列
+       ========================================================================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 8px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .seg button.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
+    .btn-chip {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .btn-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* 全域超細進度條 */
+    .top-progress {
+      height: 3px;
+      background: var(--border);
+      width: 100%;
+    }
+    .top-progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* =========================================================================
+       主容器（預留底部固定列空間 padding-bottom: 76px）
+       ========================================================================= */
+    .main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 14px 76px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 精簡篩選列 */
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-strip::-webkit-scrollbar { display: none; }
+
+    .f-pill {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.12s ease;
+    }
+
+    .f-pill:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .f-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       測驗主卡片（緊湊不浪費垂直空間）
+       ========================================================================= */
+    .quiz-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .meta-left, .meta-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+
+    .badge-id {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .badge-img {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .timer-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+    }
+
+    .q-stem {
+      margin: 0 0 14px;
+      font-size: var(--stem-size);
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .opt-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: var(--opt-size);
+      font-weight: 500;
+      line-height: 1.45;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .opt-btn:last-child { margin-bottom: 0; }
+
+    .opt-btn:hover:not(.locked) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+      font-weight: 600;
+    }
+
+    .opt-btn.dimmed {
+      opacity: 0.62;
+    }
+
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .opt-text { flex: 1; }
+
+    /* 精簡行內作答回饋條 */
+    .feedback-strip {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+      line-height: 1.45;
+    }
+    .feedback-strip.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .feedback-strip.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    /* =========================================================================
+       瀏覽模式（Review Mode）
+       ========================================================================= */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .review-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .review-q {
+      margin: 4px 0 8px;
+      font-size: calc(var(--stem-size) - 2px);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .review-q:hover { color: var(--accent); }
+
+    .review-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .review-opt {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-sub);
+      font-size: calc(var(--opt-size) - 2px);
+      line-height: 1.4;
+    }
+
+    .review-opt.is-ans {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       固定底部精簡操作列（永遠可見，免往下滑）
+       ========================================================================= */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: calc(56px + env(safe-area-inset-bottom));
+      padding: 0 14px env(safe-area-inset-bottom);
+      background: var(--bg-bar);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      box-shadow: var(--shadow-bar);
+      display: flex;
+      align-items: center;
+    }
+
+    .bottom-inner {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bar-cluster {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-nav {
+      font-family: inherit;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-grid {
+      height: 36px;
+      padding: 0 10px;
+    }
+
+    .btn-next-primary {
+      font-family: inherit;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 9px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.12s ease;
+    }
+
+    .btn-next-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-next-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .progress-pill {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .dot-ind {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+    .dot-ind.ok { background: var(--correct-border); }
+    .dot-ind.err { background: var(--wrong-border); }
+
+    .auto-toggle {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .auto-toggle.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================================================================
+       Modal（題號快跳 / 統計）
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 84vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+    }
+
+    .modal-foot {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .sw {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+    }
+    .sw.ok { background: var(--correct-bg); border-color: var(--correct-border); }
+    .sw.err { background: var(--wrong-bg); border-color: var(--wrong-border); }
+    .sw.bm { background: var(--warn-bg); border-color: var(--warn-border); }
+    .sw.cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    .jump-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+    }
+
+    .jump-tile {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+    }
+    .jump-tile:hover { border-color: var(--accent); }
+    .jump-tile.ok { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+    .jump-tile.err { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+    .jump-tile.bm { border-color: var(--warn-border); box-shadow: inset 0 0 0 1px var(--warn-border); }
+    .jump-tile.cur { outline: 2.5px solid var(--accent); outline-offset: 1px; }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-box .lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
+    .stat-box .num { font-size: 1.3rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+    .ch-bar {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .ch-bar-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .confirm-strip {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      color: var(--wrong-text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    @media (max-width: 640px) {
+      .review-opts { grid-template-columns: 1fr; }
+      .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .auto-toggle { display: none; }
+      .quiz-card { padding: 14px 14px; }
+      .btn-nav { padding: 0 10px; font-size: 0.85rem; }
+      .btn-next-primary { padding: 0 14px; font-size: 0.9rem; }
+    }
+  .opt-btn.picked,.jump-tile.picked{border-color:#528bea;box-shadow:inset 0 0 0 2px #528bea;background:rgba(82,139,234,.14)} .meta-right{flex-wrap:wrap} </style>
+</head>
+<body>
+  <!-- 頂部精簡狀態列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>真空技術 116 題</span> <a class='btn-chip' style='text-decoration:none' href='index.html'>↔ 424 題</a>
+      </div>
+
+      <div class="top-controls">
+        <!-- 模式切換 -->
+        <div class="seg" role="tablist" aria-label="模式切換">
+          <button id="mode-quiz" class="active" role="tab" aria-selected="true">測驗</button>
+          <button id="mode-review" role="tab" aria-selected="false">瀏覽</button>
+        </div>
+
+        <button id="btn-stats" class="btn-chip">統計</button>
+
+        <!-- 主題切換 -->
+        <div class="seg" role="group" aria-label="主題">
+          <button data-theme="light">亮白</button>
+          <button data-theme="paper">米黃</button>
+          <button data-theme="dark">深色</button>
+        </div>
+
+        <!-- 字體大小 -->
+        <div class="seg" role="group" aria-label="字體大小">
+          <button data-size="sm">標</button>
+          <button data-size="lg">大</button>
+          <button data-size="xl">特大</button>
+        </div>
+      </div>
+    </div>
+    <div class="top-progress"><div id="top-progress-fill" class="top-progress-fill"></div></div>
+  </header>
+
+  <!-- 主內容 -->
+  <main class="main">
+    <!-- 篩選列 -->
+    <div id="filter-strip" class="filter-strip" role="group" aria-label="分類篩選"></div>
+
+    <!-- 測驗模式 -->
+    <section id="quiz-view">
+      <div id="quiz-card" class="quiz-card"></div>
+    </section>
+
+    <!-- 瀏覽模式 -->
+    <section id="review-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+      <div class="search-row">
+        <input id="search-input" type="text" class="search-input" placeholder="搜尋題號或關鍵字（例如：203、分子流、電漿）" />
+      </div>
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- 固定底部精簡操作列（永遠顯示在視窗底部） -->
+  <footer class="bottom-bar">
+    <!-- 測驗模式底列 -->
+    <div id="bottom-quiz" class="bottom-inner">
+      <div class="bar-cluster">
+        <button id="btn-prev" class="btn-nav">← 上一題</button>
+        <button id="btn-jump-open" class="btn-nav btn-grid" title="題號快跳">題號</button>
+      </div>
+
+      <div class="bar-cluster">
+        <span class="progress-pill">
+          <span id="bottom-dot" class="dot-ind"></span>
+          <span id="bottom-pos">1 / 116</span>
+        </span>
+        <button id="btn-auto-next" class="auto-toggle" type="button">自動跳題</button>
+      </div>
+
+      <div class="bar-cluster">
+        <button id="btn-next" class="btn-next-primary">下一題 →</button>
+      </div>
+    </div>
+
+    <!-- 瀏覽模式底列 -->
+    <div id="bottom-review" class="bottom-inner hidden">
+      <div class="bar-cluster">
+        <span id="review-count" class="progress-pill">116 題</span>
+      </div>
+      <div class="bar-cluster">
+        <button id="btn-expand-ans" class="btn-nav">全部展開答案</button>
+        <button id="btn-hide-ans" class="btn-nav">全部隱藏答案</button>
+      </div>
+      <div class="bar-cluster">
+        <button id="btn-scroll-top" class="btn-next-primary">回到頂端</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 題號快跳 Modal -->
+  <div id="jump-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="jump-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="jump-title">題號快跳</h2>
+        <button class="btn-chip" data-close="jump-modal">關閉</button>
+      </div>
+      <div class="modal-body">
+        <div class="legend">
+          <span><i class="sw ok"></i>答對</span>
+          <span><i class="sw err"></i>答錯</span>
+          <span><i class="sw bm"></i>書籤</span>
+          <span><i class="sw"></i>未答</span>
+          <span><i class="sw cur"></i>目前</span>
+        </div>
+        <div id="jump-grid" class="jump-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 統計 Modal -->
+  <div id="stats-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal-panel" style="max-width:520px;">
+      <div class="modal-head">
+        <h2 id="stats-title">作答統計</h2>
+        <button class="btn-chip" data-close="stats-modal">關閉</button>
+      </div>
+      <div class="modal-body">
+        <div id="stats-body"></div>
+        <div id="reset-confirm" class="confirm-strip hidden">
+          <span>確定要清除所有作答與書籤紀錄嗎？</span>
+          <div style="display:flex;gap:6px;">
+            <button id="btn-reset-yes" class="btn-chip btn-danger">確定重置</button>
+            <button id="btn-reset-no" class="btn-chip">取消</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button id="btn-only-wrong" class="btn-chip">只練錯題</button>
+        <button id="btn-ask-reset" class="btn-chip btn-danger">重置紀錄</button>
+        <button class="btn-chip active" data-close="stats-modal">返回複習</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 完整 116 題題庫（依 id 由小到大排序，逐字保留）
+    // =========================================================================
+    const QUESTIONS = [{"id": 1, "q": "測量高真空所需的真空計為下列何者？", "a": "彭寧冷陰極真空計", "b": "熱電偶真空計", "c": "派藍尼真空計", "d": "真空錶", "ans": "A", "ch": 3, "img": null}, {"id": 2, "q": "到達高真空系統所需的真空計組合為何？", "a": "熱電偶真空計＋派藍尼真空計", "b": "熱電偶真空計＋冷陰極真空計", "c": "派藍尼真空計", "d": "真空錶＋派藍尼真空計", "ans": "B", "ch": 3, "img": null}, {"id": 3, "q": "何者非真空計常用的單位", "a": "Pa", "b": "Torr", "c": "mbar", "d": "atm", "ans": "D", "ch": 3, "img": null}, {"id": 4, "q": "下列何種金屬材料常見於真空中", "a": "3003鋁合金", "b": "304不鏽鋼", "c": "鑄鐵", "d": "青銅", "ans": "B", "ch": 4, "img": null}, {"id": 5, "q": "下列何者是選擇無氧銅為真空腔體材料的優點", "a": "重量", "b": "機械強度", "c": "抗腐蝕性", "d": "導熱性", "ans": "D", "ch": 4, "img": null}, {"id": 6, "q": "下列何者是選擇鋁合金為真空腔體材料的優點", "a": "加工速度", "b": "銲接變形量控制", "c": "荷重強度", "d": "銲接難易度", "ans": "A", "ch": 4, "img": null}, {"id": 7, "q": "下列何者是選擇無氧銅為真空材料的缺點", "a": "高導電性", "b": "無磁性", "c": "高熱傳性", "d": "銲接難易度", "ans": "D", "ch": 4, "img": null}, {"id": 8, "q": "下列何者是常用於真空中的非金屬材料", "a": "保麗龍膠", "b": "FRP", "c": "陶瓷(氧化鋁等)", "d": "石綿", "ans": "C", "ch": 4, "img": null}, {"id": 9, "q": "下列何種化學物質會用於真空元件之化學清洗", "a": "碳酸氫鈉(NaHCO₃)", "b": "醋酸(CH₃COOH)", "c": "氫氧化鈉(NaOH)", "d": "鹽酸(HCl)", "ans": "C", "ch": 4, "img": null}, {"id": 10, "q": "下列哪一項不會被用作真空法蘭的墊圈", "a": "不鏽鋼環", "b": "鋁線", "c": "Helicoflex", "d": "無氧銅墊片 (OFHC gasket)", "ans": "A", "ch": 4, "img": null}, {"id": 11, "q": "下列哪一項接合方式，不會用在金屬真空腔體及其零件之製作上", "a": "真空膠黏合", "b": "爆接", "c": "TIG(氬銲)", "d": "雷射銲接", "ans": "A", "ch": 4, "img": null}, {"id": 12, "q": "鋁合金銲接前，下列何者為第一道程序", "a": "酸洗", "b": "鹼洗", "c": "刮除氧化層", "d": "烘乾", "ans": "B", "ch": 4, "img": null}, {"id": 13, "q": "下列何者為薄膜材料", "a": "金屬薄膜材料", "b": "無機、陶瓷薄膜材料", "c": "半導體薄膜材料", "d": "以上皆是", "ans": "D", "ch": 7, "img": null}, {"id": 14, "q": "結構性金屬薄膜材料－硬質膜 成膜方式下列何者為非", "a": "陽極", "b": "CVD", "c": "PVD", "d": "電漿噴塗", "ans": "A", "ch": 7, "img": null}, {"id": 15, "q": "真空蒸鍍及濺鍍易形成那類型薄膜", "a": "金屬薄膜", "b": "半導體薄膜", "c": "TCO薄膜", "d": "非晶態薄膜", "ans": "D", "ch": 7, "img": null}, {"id": 16, "q": "下列何者為常用TCO薄膜材料", "a": "TiN(氮化鈦)", "b": "ITO(銦錫合金)", "c": "Ni/Cr(鎳鉻合金)", "d": "SiC(碳化矽)", "ans": "B", "ch": 7, "img": null}, {"id": 17, "q": "選擇耐磨損膜層之條件下列何者為非", "a": "高硬度", "b": "化學穩定性佳", "c": "高摩擦係數", "d": "高熱化學穩定性", "ans": "C", "ch": 7, "img": null}, {"id": 18, "q": "賽貝克效應現象為何", "a": "異種金屬間因溫差產生電動勢", "b": "異種金屬結合點流過電流時，吸收熱量之現象", "c": "同種金屬電流因溫差而有吸收熱量之現象", "d": "", "ans": "A", "ch": 3, "img": null}, {"id": 19, "q": "下列4種金屬何者TCR(電阻溫度係數)最大", "a": "金", "b": "銀", "c": "銅", "d": "鋁", "ans": "B", "ch": 3, "img": null}, {"id": 20, "q": "破壞性干涉是把抗反射膜的厚度控制在可見光波長的多少便可產生破壞性干涉", "a": "1/2", "b": "1/4", "c": "2/3", "d": "0.1", "ans": "B", "ch": 7, "img": null}, {"id": 21, "q": "金剛石(鑽石)薄膜維氏硬度HV值可達", "a": "10000", "b": "5000", "c": "3500", "d": "4000", "ans": "A", "ch": 7, "img": null}, {"id": 22, "q": "軟質金屬有何特點", "a": "以上皆是", "b": "高蒸氣壓", "c": "不易變形", "d": "低磨擦係數", "ans": "D", "ch": 4, "img": null}, {"id": 23, "q": "真空材料選擇，主要考量因素", "a": "釋氣量多少", "b": "易加工否", "c": "抗壓強度", "d": "成本", "ans": "A", "ch": 1, "img": null}, {"id": 24, "q": "金屬閥件內，何處最易受酸鹼腐蝕", "a": "入口處", "b": "O-ring", "c": "銲接處", "d": "封合面", "ans": "C", "ch": 4, "img": null}, {"id": 25, "q": "Al鋁陽極處理後，釋氣率", "a": "變好", "b": "變差", "c": "比SUS不鏽鋼好", "d": "與SUS不鏽鋼一樣好", "ans": "B", "ch": 1, "img": null}, {"id": 26, "q": "高真空範圍內，氣體含量以何為主", "a": "N₂", "b": "O₂", "c": "H₂", "d": "H₂O", "ans": "D", "ch": 1, "img": null}, {"id": 27, "q": "Al鋁比SUS不鏽鋼適用在超高真空，主要是因為", "a": "加工易", "b": "含氫量少", "c": "成本低", "d": "重量輕", "ans": "B", "ch": 1, "img": null}, {"id": 28, "q": "真空用油脂不適合用在下列場合", "a": "電漿", "b": "升溫處", "c": "超高真空", "d": "以上皆是", "ans": "D", "ch": 4, "img": null}, {"id": 29, "q": "O-ring 不適合用在超高真空系統，是因為", "a": "不耐高溫", "b": "釋氣嚴重", "c": "柔軟", "d": "易裂化", "ans": "B", "ch": 4, "img": null}, {"id": 30, "q": "粉末冶金可否用在高真空", "a": "可", "b": "不可", "c": "清洗烘烤後可用", "d": "視種類而定", "ans": "B", "ch": 4, "img": null}, {"id": 31, "q": "材料在真空之適用性，主要以何為量", "a": "釋氣量", "b": "加工難易", "c": "成本", "d": "機械強度", "ans": "A", "ch": 1, "img": null}, {"id": 32, "q": "下列何種非金屬材料常見於真空中", "a": "Viton", "b": "竹子", "c": "FRP", "d": "保麗龍", "ans": "A", "ch": 4, "img": null}, {"id": 33, "q": "絕緣材料(例如陶瓷)與金屬接合時，選擇使用的金屬考慮點主要為何", "a": "防止腐蝕", "b": "外觀色澤漂亮", "c": "熱膨脹係數與絕緣材料相近", "d": "重量輕", "ans": "C", "ch": 4, "img": null}, {"id": 34, "q": "下列何者是選擇不鏽鋼為真空腔體材料的缺點", "a": "重量", "b": "機械強度", "c": "抗腐蝕性", "d": "價格", "ans": "A", "ch": 4, "img": null}, {"id": 35, "q": "鋁合金銲接前，下列何者為最後一道程序", "a": "酸洗", "b": "鹼洗", "c": "刮除氧化層", "d": "烘乾", "ans": "C", "ch": 4, "img": null}, {"id": 36, "q": "下列何者是選擇鋁合金為真空腔體材料的缺點", "a": "加工速度", "b": "銲接難易度", "c": "重量", "d": "導熱性", "ans": "B", "ch": 4, "img": null}, {"id": 37, "q": "下列何者可用於真空中隔離高電壓", "a": "保麗龍", "b": "PVC", "c": "陶瓷(氧化鋁等)", "d": "石綿", "ans": "C", "ch": 4, "img": null}, {"id": 38, "q": "下列何種化學物質沒有被用在金屬真空元件之清潔", "a": "臭氧水", "b": "Citranox", "c": "99.5%試藥級酒精", "d": "鹽酸(HCl)", "ans": "D", "ch": 4, "img": null}, {"id": 39, "q": "下列哪一項不是封合真空法蘭的墊圈", "a": "橡皮筋", "b": "Diamond gasket", "c": "Helicoflex", "d": "無氧銅墊片 (OFHC gasket)", "ans": "A", "ch": 4, "img": null}, {"id": 40, "q": "下列哪一項接合方式，不是永久性結合", "a": "CF法蘭", "b": "爆接", "c": "TIG(氬銲)", "d": "真空硬銲(brazing)", "ans": "A", "ch": 4, "img": null}, {"id": 41, "q": "鋁合金銲接前，下列程序何者不需要", "a": "酸洗", "b": "退火", "c": "刮除氧化層", "d": "烘乾", "ans": "B", "ch": 4, "img": null}, {"id": 42, "q": "國際標準(SI)壓力單位為Pa (Pascal)。一大氣壓(1 atm)為多少Pa?", "a": "133.3", "b": "760", "c": "1000", "d": "101325", "ans": "D", "ch": 1, "img": null}, {"id": 43, "q": "在直徑1米的真空腔中，抽真空到低於多少氣壓時氣體分子平均自由徑大於真空腔直徑？", "a": "0.05 mTorr", "b": "0.5 mTorr", "c": "5 mTorr", "d": "50 mTorr", "ans": "A", "ch": 1, "img": null}, {"id": 44, "q": "以下何者為是", "a": "真空系統是指幫浦的串連", "b": "真空系統是一完善系統不需要加裝真空計辨識真空度", "c": "真空計在真空系統中是辨識真空度的重要指標", "d": "高真空計通常單獨使用", "ans": "C", "ch": 3, "img": null}, {"id": 45, "q": "真空系統中若氣體流動形成黏滯流狀態時，氣體分子的平均自由徑約為腔體直徑的幾倍？", "a": "0.01", "b": "0.1", "c": "1", "d": "10", "ans": "A", "ch": 1, "img": null}, {"id": 46, "q": "真空系統抽氣受到抽氣管路氣導的限制，以下的答案中哪一個最嚴重？", "a": "黏滯流", "b": "層流", "c": "過渡流", "d": "分子流", "ans": "D", "ch": 1, "img": null}, {"id": 47, "q": "何種真空計可設計為單純機械式", "a": "彭寧冷陰極真空計", "b": "熱電偶真空計", "c": "派藍尼真空計", "d": "真空錶", "ans": "D", "ch": 3, "img": null}, {"id": 48, "q": "常溫(25°C)下，氮氣(N₂)的速度約為多少 m/s?", "a": "47.3", "b": "473", "c": "4730", "d": "47300", "ans": "B", "ch": 1, "img": null}, {"id": 49, "q": "常溫(25°C)下，氫氣(H₂)的速度為氧氣(O₂)的多少倍?", "a": "0.5", "b": "2", "c": "4", "d": "8", "ans": "C", "ch": 1, "img": null}, {"id": 50, "q": "常溫下一根長100 cm、內徑4 cm真空圓管的氣導(Conductance)約為多少 L/s? 以下哪個答案最靠近?", "a": "1", "b": "10", "c": "100", "d": "1000", "ans": "B", "ch": 1, "img": null}, {"id": 51, "q": "真空腔連接一個2000 L/s抽氣幫浦的圓形短管(氣導為1000 L/s)，想要提高短管的氣導，以下答案使用的方法哪個可以得到最高的管路氣導?", "a": "短管長度減半", "b": "短管直徑加倍", "c": "短管截面積加倍", "d": "短管長度變1/3倍", "ans": "B", "ch": 1, "img": null}, {"id": 52, "q": "將一個抽氣速率300 L/s的幫浦以一根長100 cm、內徑4 cm的真空圓管連接真空腔抽真空，則真空腔的有效抽氣速率約為多少 L/s? 以下哪個答案最靠近?", "a": "300", "b": "100", "c": "50", "d": "10", "ans": "D", "ch": 1, "img": null}, {"id": 53, "q": "真空系統中氣體分子由氣壓高(P1)流動到氣壓低(P2)的通量(Q)與氣導(C)的關係為：", "a": "Q = C (1/P1 - 1/P2)", "b": "Q = C (P1-P2)", "c": "Q = C (P1/P2)", "d": "C = Q (P1-P2)", "ans": "B", "ch": 1, "img": null}, {"id": 54, "q": "真空系統抽真空到 1 mTorr 時，腔體內材料表面覆蓋一層氣體分子約需多少時間?", "a": "1秒", "b": "0.1秒", "c": "0.01秒", "d": "0.001秒", "ans": "D", "ch": 1, "img": null}, {"id": 55, "q": "真空系統抽真空時，主要的氣體來源就以下的答案中哪一個很難避免?", "a": "漏氣", "b": "幫浦回流氣體", "c": "材料釋氣", "d": "腔體滲透", "ans": "C", "ch": 1, "img": null}, {"id": 56, "q": "一個真空腔體積(V)連接抽氣速率(S)的幫浦抽氣，則體積抽氣所需的時間常數估算為：", "a": "V/S", "b": "S/V", "c": "V S", "d": "(S/V)¹ᐟ²", "ans": "A", "ch": 1, "img": null}, {"id": 57, "q": "真空系統抽真空時，腔體表面吸附的氣體分子脫附離開的方向與表面的夾角多趨近幾度：", "a": "0度(平行)", "b": "90度(垂直)", "c": "45度", "d": "30度", "ans": "B", "ch": 1, "img": null}, {"id": 58, "q": "真空系統由一大氣壓開始抽真空到後來氣壓下降速率變慢，主要是哪種釋氣分子的影響？", "a": "氫氣", "b": "氧氣", "c": "水氣", "d": "氮氣", "ans": "C", "ch": 1, "img": null}, {"id": 59, "q": "真空蒸鍍時為減少真空系統中殘留水氣分子的吸附滲入膜層，改善的辦法哪個較有效？", "a": "選用冷凍幫浦抽水氣", "b": "先均溫烘烤真空腔抽除水氣", "c": "通入氮氣沖淡水氣", "d": "提高蒸鍍速率", "ans": "B", "ch": 1, "img": null}, {"id": 60, "q": "下列哪種不是常用引發電漿的電源供應器？", "a": "直流", "b": "射頻", "c": "微波", "d": "遠紅外線", "ans": "D", "ch": 7, "img": null}, {"id": 61, "q": "下列何者不是電漿的特性？", "a": "人造電漿游離率可達100%", "b": "帶負電粒子數與帶正電粒子數相等", "c": "有鞘層", "d": "電漿本體電位是最高的", "ans": "A", "ch": 7, "img": null}, {"id": 62, "q": "下列何者不是電漿的用途？", "a": "蝕刻", "b": "鍍膜", "c": "離子佈植", "d": "液相磊晶", "ans": "D", "ch": 7, "img": null}, {"id": 63, "q": "下列何者是計算德拜長度所需的參數？", "a": "電子溫度", "b": "磁導率", "c": "重力加速度", "d": "折射係數", "ans": "A", "ch": 7, "img": null}, {"id": 64, "q": "人造電漿的德拜長度約為多少？", "a": "100公里", "b": "1公里", "c": "0.1公尺", "d": "0.1公厘", "ans": "D", "ch": 7, "img": null}, {"id": 65, "q": "人造電漿的電子溫度約為幾伏特？", "a": "幾百千伏特", "b": "幾千伏特", "c": "幾伏特", "d": "零點零零幾伏特", "ans": "C", "ch": 7, "img": null}, {"id": 66, "q": "人造電漿的電子密度約為多少？", "a": "每立方公分1E10個", "b": "每立方公尺1E10個", "c": "每立方公里1E10個", "d": "每立方微米1E10個", "ans": "A", "ch": 7, "img": null}, {"id": 67, "q": "旋翼(Vane)式油封幫浦可由一大氣壓抽氣，其排氣的原理在以下的答案中哪個不正確？", "a": "靠油的黏滯性密封", "b": "靠油的高蒸氣壓", "c": "靠油潤滑轉子", "d": "靠油的高熱容量", "ans": "B", "ch": 2, "img": null}, {"id": 68, "q": "在利用氬氣產生電漿製程的真空系統，以下哪個幫浦不適用？", "a": "魯式幫浦", "b": "離子幫浦", "c": "鈦昇華幫浦", "d": "渦輪分子幫浦", "ans": "B", "ch": 2, "img": null}, {"id": 69, "q": "下列何者不是冷凍幫浦的抽氣方式？", "a": "凝結", "b": "吸附", "c": "捕捉", "d": "改變動量", "ans": "D", "ch": 2, "img": null}, {"id": 70, "q": "真空系統中使用材料的選擇，以下何者與氣壓無關？", "a": "材料蒸氣壓", "b": "表面釋氣率", "c": "表面粗糙度", "d": "材料導電度", "ans": "D", "ch": 1, "img": null}, {"id": 71, "q": "以下哪種材料因蒸氣壓高而不適用於真空系統？", "a": "鈷", "b": "銅", "c": "鋅", "d": "鋼", "ans": "C", "ch": 1, "img": null}, {"id": 72, "q": "一般高真空系統常使用O-Ring軟墊圈，以下哪個缺點較討厭？", "a": "密封度不良", "b": "不耐高溫烘烤", "c": "會滲透氦氣", "d": "用在方形法蘭", "ans": "C", "ch": 4, "img": null}, {"id": 73, "q": "不鏽鋼高真空腔使用Conflat(有刀口)金屬法蘭時應使用哪種材料的密封墊圈？", "a": "無氧銅", "b": "不鏽鋼", "c": "Viton O-Ring", "d": "氧化鋁", "ans": "A", "ch": 4, "img": null}, {"id": 74, "q": "圓形的Conflat金屬法蘭有多種標準規格，以下何者不是？", "a": "16CF", "b": "63CF", "c": "135CF", "d": "200CF", "ans": "C", "ch": 4, "img": null}, {"id": 75, "q": "超高真空腔使用Conflat金屬法蘭及配合的密封金屬墊圈，為了烘烤不漏氣，兩種金屬材質需有一個相近的特性為何：", "a": "彈性係數", "b": "熔點", "c": "硬度", "d": "熱膨脹係數", "ans": "D", "ch": 4, "img": null}, {"id": 76, "q": "一般高真空系統使用機械導引傳送樣品，其傳動部位真空界面的密封方式以下何者不可行？", "a": "磁流體", "b": "Bellows", "c": "O-ring", "d": "滾珠軸承", "ans": "D", "ch": 4, "img": null}, {"id": 77, "q": "一樣長度的成型軟管(Formed Bellows)與銲接軟管(Welded Bellows)哪一個伸縮量較大？", "a": "成型軟管", "b": "銲接軟管", "c": "不一定", "d": "都一樣", "ans": "B", "ch": 4, "img": null}, {"id": 78, "q": "下列何種金屬材料少見於真空中？", "a": "6063鋁合金", "b": "304不鏽鋼", "c": "鑄鐵", "d": "無氧銅", "ans": "C", "ch": 4, "img": null}, {"id": 79, "q": "真空系統組成的要件，以下何者為非？", "a": "真空腔", "b": "真空幫浦", "c": "真空計", "d": "真空閥", "ans": "D", "ch": 5, "img": null}, {"id": 80, "q": "要檢測真空系統是否有漏氣，以下何種方法不可靠？", "a": "氦氣測漏儀", "b": "四極質譜儀", "c": "輝光放電管", "d": "塗抹泡沫法", "ans": "D", "ch": 6, "img": null}, {"id": 81, "q": "氣壓增建法(Pressure Buildup Method)實驗的好處為：", "a": "估算系統釋氣率或漏氣率", "b": "隔離幫浦的氣體回流", "c": "提高真空計測量精度", "d": "估算系統抽氣的時間常數", "ans": "A", "ch": 5, "img": null}, {"id": 82, "q": "一個差分抽氣(Differential Pumping)系統需依不同部位的局部氣壓範圍來選用幫浦，主要是哪類幫浦？", "a": "機械幫浦", "b": "離子幫浦", "c": "吸附幫浦", "d": "冷凍幫浦", "ans": "A", "ch": 2, "img": null}, {"id": 83, "q": "當真空系統以100 L/s幫浦抽真空，但因系統有漏氣使得最低氣壓停留在2E-7 mbar，則系統的漏氣率約為多少？", "a": "1E-5 mbar L/s", "b": "2E-5 atm cc/s", "c": "4E-5 Torr L/s", "d": "2E-3 Pa m³/s", "ans": "B", "ch": 6, "img": null}, {"id": 84, "q": "維護真空系統若要使用氦氣測漏儀測漏時，測漏儀最好裝哪個位置？", "a": "前級粗抽機械幫浦前端", "b": "真空腔閥門外側", "c": "可調漏氣閥外側", "d": "高真空幫浦前端", "ans": "A", "ch": 6, "img": null}, {"id": 85, "q": "何謂真空的定義？", "a": "一容器內的壓力低於一大氣壓", "b": "一容器中無水氣", "c": "一容器中溫度加熱至攝氏100度", "d": "一容器中無聲波傳遞", "ans": "A", "ch": 1, "img": null}, {"id": 86, "q": "國際上真空度使用的通用單位(SI)為何？", "a": "Torr", "b": "Pa", "c": "mbar", "d": "atm", "ans": "B", "ch": 1, "img": null}, {"id": 87, "q": "溫度攝氏20度，壓力為750 Torr時，氣流型態為何？", "a": "過渡流", "b": "分子流", "c": "黏滯流", "d": "以上皆非", "ans": "C", "ch": 1, "img": null}, {"id": 88, "q": "真空度的物理單位顯示為何？", "a": "氣體數目/時間", "b": "氣體數目/單位面積", "c": "力/(單位面積*時間)", "d": "力/單位面積", "ans": "D", "ch": 1, "img": null}, {"id": 89, "q": "下列何者非等值換算單位？", "a": "760 mbar", "b": "1 atm", "c": "760 torr", "d": "760 mmHg", "ans": "A", "ch": 1, "img": null}, {"id": 90, "q": "真空中平均自由徑越長代表？", "a": "氣體濃度越高", "b": "氣體壓力越低", "c": "氣體種類越多", "d": "氣體活性越大", "ans": "B", "ch": 1, "img": null}, {"id": 91, "q": "在SI制中，氣流的單位為何？", "a": "(Pa·m)/s", "b": "(Pa·m²)/s", "c": "(Pa·m³)/s", "d": "Pa/s", "ans": "C", "ch": 1, "img": null}, {"id": 92, "q": "在SI制中，抽氣速率的單位為何？", "a": "m/s", "b": "m²/s", "c": "1/s", "d": "m³/s", "ans": "D", "ch": 1, "img": null}, {"id": 93, "q": "在SI制中，氣導的單位為何？", "a": "m³/s", "b": "m³/(s·Pa)", "c": "1/(s·Pa)", "d": "m/(s·Pa)", "ans": "A", "ch": 1, "img": null}, {"id": 94, "q": "想從一大氣壓將系統降至粗略真空範圍需要選用什麼樣的幫浦？", "a": "擴散幫浦", "b": "乾式幫浦", "c": "冷凍幫浦", "d": "離子幫浦", "ans": "B", "ch": 2, "img": null}, {"id": 95, "q": "何者為高真空幫浦？", "a": "油封式機械幫浦", "b": "魯式幫浦", "c": "冷凍幫浦", "d": "爪式幫浦", "ans": "C", "ch": 2, "img": null}, {"id": 96, "q": "何者為儲氣式幫浦？", "a": "冷凍幫浦", "b": "渦輪幫浦", "c": "爪式幫浦", "d": "擴散幫浦", "ans": "A", "ch": 2, "img": null}, {"id": 97, "q": "何者為排氣式幫浦？", "a": "冷凍幫浦", "b": "魯式幫浦", "c": "離子幫浦", "d": "getter幫浦", "ans": "B", "ch": 2, "img": null}, {"id": 98, "q": "真空計的量測方式通常可分為直接量測及間接量測兩種，下列何種真空儀表的量測方式是屬於間接量測？", "a": "熱傳導真空計", "b": "離子真空計", "c": "黏滯性真空計", "d": "以上皆是", "ans": "D", "ch": 3, "img": null}, {"id": 99, "q": "下列何種真空儀表適合用來量測1×10⁻⁵ Torr～1×10⁻⁷ Torr範圍的壓力值？", "a": "派藍尼真空計", "b": "熱電偶真空計", "c": "離子真空計", "d": "包登管式真空計", "ans": "C", "ch": 3, "img": null}, {"id": 100, "q": "下列何種真空儀表是藉由高電壓解離氣體分子形成離子，再利用偵測氣體分子解離的離子數目來推測真空環境中所含的氣體量，間接求出壓力值？", "a": "冷陰極離子真空計", "b": "熱離子真空計", "c": "派藍尼真空計", "d": "電容真空計", "ans": "A", "ch": 3, "img": null}, {"id": 101, "q": "單位時間內脫離材料表面的氣化分子與從真空腔中返回材料表面再吸附的分子數平衡，此時的蒸氣壓稱為？", "a": "飽和蒸氣壓", "b": "不飽和蒸氣壓", "c": "終極蒸氣壓", "d": "以上皆非", "ans": "A", "ch": 1, "img": null}, {"id": 102, "q": "當材料處於真空環境中時，會因外在壓力與溫度條件釋出所固溶或吸附的氣體分子，此一釋出氣體分子的現象稱為？", "a": "擴散", "b": "逸氣", "c": "昇華", "d": "沸騰", "ans": "B", "ch": 1, "img": null}, {"id": 103, "q": "真空系統結構元件包括腔體、管件等，其主要要求不包括？", "a": "低蒸氣壓", "b": "高強度", "c": "低逸氣率", "d": "多孔結構", "ans": "D", "ch": 5, "img": null}, {"id": 104, "q": "何種材料蒸氣壓最低？", "a": "水", "b": "酒精", "c": "金屬", "d": "橡膠", "ans": "C", "ch": 1, "img": null}, {"id": 105, "q": "渦輪幫浦敘述，何者為非？", "a": "高真空幫浦", "b": "儲氣式幫浦", "c": "排氣式幫浦", "d": "以上皆非", "ans": "B", "ch": 2, "img": null}, {"id": 106, "q": "真空環境中氣體分子平均自由徑大代表？", "a": "壓力低", "b": "真空度低", "c": "氣體分子多", "d": "氣體總類多", "ans": "A", "ch": 1, "img": null}, {"id": 107, "q": "1大氣壓的氣體型態是？", "a": "黏滯流", "b": "分子流", "c": "過度流", "d": "超高真空", "ans": "A", "ch": 1, "img": null}, {"id": 108, "q": "幫浦之抽氣速率常用單位，何者為非？", "a": "L/min", "b": "m³/h", "c": "L/s", "d": "m²/h", "ans": "D", "ch": 1, "img": null}, {"id": 109, "q": "對於一個真空系統而言，氣體的來源可分為？", "a": "漏氣", "b": "蒸發", "c": "表面釋氣", "d": "以上皆是", "ans": "D", "ch": 1, "img": null}, {"id": 110, "q": "隨著真空腔體內氣體壓力變小，腔體內氣體分子之平均自由徑(mean free path)？", "a": "變大", "b": "變小", "c": "與氣體壓力無關", "d": "不存在", "ans": "A", "ch": 1, "img": null}, {"id": 111, "q": "下列那一型真空幫浦不能在大氣壓力下直接啟動運轉？", "a": "滑片式機械幫浦", "b": "渦輪分子幫浦", "c": "螺旋乾式幫浦", "d": "旋片式機械幫浦", "ans": "B", "ch": 2, "img": null}, {"id": 112, "q": "何者不是真空腔體常用的材料？", "a": "鋁合金", "b": "不鏽鋼", "c": "水銀", "d": "純銅", "ans": "C", "ch": 4, "img": null}, {"id": 113, "q": "何種幫浦是利用表面吸附的原理以達到抽氣的作用？", "a": "冷凍幫浦", "b": "離子幫浦", "c": "結拖幫浦", "d": "以上皆是", "ans": "D", "ch": 2, "img": null}, {"id": 114, "q": "氣體分子在運動時，各個分子在碰撞到其他分子前，所行走之距離的平均值稱為？", "a": "平均自由徑", "b": "氣導", "c": "氣流", "d": "氣阻", "ans": "A", "ch": 1, "img": null}, {"id": 115, "q": "在已知時間中通過一平面的氣體的量稱為？", "a": "氣體阻力", "b": "氣流通量", "c": "平均自由徑", "d": "質量", "ans": "B", "ch": 1, "img": null}, {"id": 116, "q": "為了達到超高真空，一般以何種方法去除這些水氣？", "a": "氣流擾動", "b": "電擊", "c": "烘烤", "d": "以上皆非", "ans": "C", "ch": 1, "img": null}
+    ];
+
+    const STORAGE_KEY = 'vacuum116_state_v3';
+
+    let state = {
+      answers: {},
+      bookmarks: [],
+      theme: 'light',
+      size: 'lg',
+      filter: 'all',
+      shuffle: false,
+      autoNext: false,
+      mode: 'quiz',
+      hide: true, currentId: 1,
+      showReviewAnswers: false,
+      reviewExpanded: {},
+      elapsedSec: 0
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === 'object') {
+          state = { ...state, ...parsed };
+        }
+      }
+    } catch (e) {
+      // 若儲存資料損毀則安全採用預設狀態
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let currentList = [];
+    let currentIndex = 0;
+    let timerId = null;
+    let timerRunning = true;
+    let autoTimer = null;
+
+    function esc(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getOpt(q, key) {
+      return q[key.toLowerCase()];
+    }
+
+    function applyAppearance() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.setAttribute('data-size', state.size);
+
+      document.querySelectorAll('[data-theme]').forEach(el => {
+        if (el.tagName === 'BUTTON') el.classList.toggle('active', el.dataset.theme === state.theme);
+      });
+      document.querySelectorAll('[data-size]').forEach(el => {
+        if (el.tagName === 'BUTTON') el.classList.toggle('active', el.dataset.size === state.size);
+      });
+    }
+
+    function getFiltered(filterKey) {
+      const bm = new Set(state.bookmarks);
+      switch (filterKey) {
+        case 'ch1': return QUESTIONS.filter(q => q.ch === 1);
+        case 'ch2': return QUESTIONS.filter(q => q.ch === 2);
+        case 'ch3': return QUESTIONS.filter(q => q.ch === 3);
+        case 'ch4': return QUESTIONS.filter(q => q.ch === 4);
+        case 'ch5': return QUESTIONS.filter(q => q.ch === 5);
+        case 'ch6': return QUESTIONS.filter(q => q.ch === 6);
+        case 'ch7': return QUESTIONS.filter(q => q.ch === 7);
+        case 'wrong': return QUESTIONS.filter(q => state.answers[q.id] && state.answers[q.id] !== q.ans);
+        case 'bookmark': return QUESTIONS.filter(q => bm.has(q.id));
+        case 'unanswered': return QUESTIONS.filter(q => !state.answers[q.id]);
+        case 'all':
+        default: return [...QUESTIONS];
+      }
+    }
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function mix(items) {
+      const result=shuffleArr(items);
+      if(result.length>1 && result.every((x,i)=>x===items[i])) result.push(result.shift());
+      return result;
+    }
+    function keysFor(q){
+      return state.optionOrder?.[q.id] || Array.from("ABCD").filter(k=>q[k.toLowerCase()]);
+    }
+    function labelFor(q,key){return "ABCD"[keysFor(q).indexOf(key)]}
+    function rebuildList(keepCurrentId = false) {
+      const base = getFiltered(state.filter);
+      if(state.shuffle){
+        if(!state.questionOrder) state.questionOrder=mix(QUESTIONS.map(q=>q.id));
+        const byId=new Map(base.map(q=>[q.id,q]));
+        currentList=state.questionOrder.map(id=>byId.get(id)).filter(Boolean);
+      } else currentList=base;
+      if (keepCurrentId) {
+        const found = currentList.findIndex(q => q.id === state.currentId);
+        currentIndex = found >= 0 ? found : 0;
+      } else {
+        currentIndex = 0;
+      }
+      if (currentList.length > 0) {
+        state.currentId = currentList[currentIndex].id;
+      }
+    }
+
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      timerId = setInterval(() => {
+        if (timerRunning && state.mode === 'quiz') {
+          state.elapsedSec++;
+          const el = document.getElementById('timer-pill');
+          if (el) el.textContent = `計時 ${fmtTime(state.elapsedSec)}`;
+          if (state.elapsedSec % 5 === 0) saveState();
+        }
+      }, 1000);
+    }
+
+    function updateTopProgress() {
+      const answered = Object.keys(state.answers).length;
+      const pct = (answered / QUESTIONS.length) * 100;
+      document.getElementById('top-progress-fill').style.width = `${pct}%`;
+    }
+
+    function renderFilters() {
+      const bm = new Set(state.bookmarks);
+      const counts = {
+        all: QUESTIONS.length,
+        ch1: QUESTIONS.filter(q => q.ch === 1).length,
+        ch2: QUESTIONS.filter(q => q.ch === 2).length,
+        ch3: QUESTIONS.filter(q => q.ch === 3).length,
+        ch4: QUESTIONS.filter(q => q.ch === 4).length,
+        ch5: QUESTIONS.filter(q => q.ch === 5).length,
+        ch6: QUESTIONS.filter(q => q.ch === 6).length,
+        ch7: QUESTIONS.filter(q => q.ch === 7).length,
+        wrong: QUESTIONS.filter(q => state.answers[q.id] && state.answers[q.id] !== q.ans).length,
+        bookmark: QUESTIONS.filter(q => bm.has(q.id)).length,
+        unanswered: QUESTIONS.filter(q => !state.answers[q.id]).length
+      };
+
+      const items = [
+        { k: 'all', label: `全部 ${counts.all}` },
+        { k: 'ch1', label: `第1章 ${counts.ch1}` },
+        { k: 'ch2', label: `第2章 ${counts.ch2}` },
+        { k: 'ch3', label: `第3章 ${counts.ch3}` },
+        { k: 'ch4', label: `第4章 ${counts.ch4}` },
+        { k: 'ch5', label: `第5章 ${counts.ch5}` },
+        { k: 'ch6', label: `第6章 ${counts.ch6}` },
+        { k: 'ch7', label: `第7章 ${counts.ch7}` },
+        { k: 'bookmark', label: `書籤 ${counts.bookmark}` },
+        { k: 'unanswered', label: `未答 ${counts.unanswered}` }
+      ];
+
+      const strip = document.getElementById('filter-strip');
+      strip.innerHTML = items.filter(it=>!state.hide || it.k!=="wrong").map(it =>
+        `<button class="f-pill ${state.filter === it.k ? 'active' : ''}" data-filter="${it.k}">${esc(it.label)}</button>`
+      ).join('');
+
+      strip.querySelectorAll('[data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          saveState();
+          rebuildList(false);
+          renderAll();
+        });
+      });
+    }
+
+    function updateBottomBar() {
+      const isQuiz = state.mode === 'quiz';
+      document.getElementById('bottom-quiz').classList.toggle('hidden', !isQuiz);
+      document.getElementById('bottom-review').classList.toggle('hidden', isQuiz);
+
+      if (isQuiz) {
+        const total = currentList.length;
+        const pos = total === 0 ? 0 : currentIndex + 1;
+        document.getElementById('bottom-pos').textContent = `${pos} / ${total}`;
+        document.getElementById('btn-prev').disabled = total === 0 || currentIndex <= 0;
+        document.getElementById('btn-next').disabled = total === 0 || currentIndex >= total - 1;
+
+        const dot = document.getElementById('bottom-dot');
+        dot.className = 'dot-ind';
+        if (total > 0) {
+          const q = currentList[currentIndex];
+          const ua = state.answers[q.id];
+          if (ua && !state.hide) dot.classList.add(ua === q.ans ? 'ok' : 'err');
+        }
+
+        const autoBtn = document.getElementById('btn-auto-next');
+        autoBtn.classList.toggle('active', !!state.autoNext);
+      }
+    }
+
+    function renderQuizCard() {
+      const card = document.getElementById('quiz-card');
+      if (currentList.length === 0) {
+        card.innerHTML = `
+          <div style="text-align:center;padding:30px 10px;">
+            <p style="font-size:1.1rem;font-weight:700;margin:0 0 6px;">此分類目前沒有題目</p>
+            <p style="font-size:0.9rem;color:var(--text-muted);margin:0;">請切換其他篩選標籤繼續練習。</p>
+          </div>`;
+        updateBottomBar();
+        return;
+      }
+
+      const q = currentList[currentIndex];
+      state.currentId = q.id; saveState();
+      const chosen = state.answers[q.id];
+      const isBm = state.bookmarks.includes(q.id);
+
+      const optsHtml = keysFor(q).map(key => {
+        let cls = 'opt-btn';
+        if (chosen) {
+          cls += ' locked';
+          if(state.hide){if(key===chosen) cls+=' picked'} else if (key === q.ans) cls += ' correct';
+          else if (key === chosen && chosen !== q.ans) cls += ' wrong';
+          else cls += ' dimmed';
+        }
+        return `
+          <button class="${cls}" data-opt="${key}">
+            <span class="opt-key">${labelFor(q,key)}</span>
+            <span class="opt-text">${esc(getOpt(q, key))}</span>
+          </button>`;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (chosen && !state.hide) {
+        const ok = chosen === q.ans;
+        feedbackHtml = ok
+          ? `<div class="feedback-strip correct">答對了！正確答案：${labelFor(q,q.ans)}</div>`
+          : `<div class="feedback-strip wrong">答錯了，正確答案：${labelFor(q,q.ans)} — ${esc(getOpt(q, q.ans))}</div>`;
+      }
+
+      card.innerHTML = `
+        <div class="meta-row">
+          <div class="meta-left">
+            <span class="badge">第${q.ch}章</span>
+            <span class="badge badge-id">#${q.id}</span>
+            ${q.hasImg ? `<span class="badge badge-img">原題含附圖</span>` : ''}
+          </div>
+          <div class="meta-right">
+            <button id="visibility" class="btn-chip active" aria-pressed="${state.hide}">${state.hide?'顯示答案 · Hiện đáp án':'隱藏答案 · Ẩn đáp án'}</button>
+            <button id="btn-bm"  class="btn-chip ${isBm ? 'active' : ''}" title="書籤 (S)">${isBm ? '★ 已收藏' : '☆ 書籤'}</button>
+            <button id="btn-shuffle" class="btn-chip ${state.shuffle ? 'active' : ''}" aria-pressed="${state.shuffle}">Trộn câu · ${state.shuffle?'Bật':'Tắt'}</button>
+            <button id="mix-options" class="btn-chip ${state.optionOrder?'active':''}" aria-pressed="${!!state.optionOrder}">Trộn đáp án · ${state.optionOrder?'Bật':'Tắt'}</button>
+            <button id="timer-pill" class="timer-pill" title="點擊暫停或繼續計時">計時 ${fmtTime(state.elapsedSec)}</button>
+            <button id="btn-redo" class="btn-chip" ${chosen ? '' : 'disabled'}>重做此題</button>
+          </div>
+        </div>
+
+        <h2 class="q-stem">${esc(q.q)}${q.img?'<img style="display:block;max-width:100%;margin:12px auto" alt="附圖" src="'+q.img+'">':''}</h2>
+
+        <div class="options">${optsHtml}</div>
+        ${feedbackHtml}
+      `;
+
+      document.getElementById('visibility').onclick=()=>{
+        clearTimeout(autoTimer);
+        state.hide=!state.hide;
+        if(state.hide){
+          state.showReviewAnswers=false;state.reviewExpanded={};
+          if(state.filter==='wrong'){state.filter='all';rebuildList(true)}
+        }
+        saveState();renderAll();
+      };
+      card.querySelectorAll('[data-opt]').forEach(btn => {
+        btn.addEventListener('click', () => selectOption(q, btn.dataset.opt));
+      });
+
+      document.getElementById('btn-bm').addEventListener('click', () => toggleBookmark(q.id));
+      document.getElementById('mix-options').onclick=()=>{
+        clearTimeout(autoTimer);
+        state.optionOrder=state.optionOrder?null:Object.fromEntries(QUESTIONS.map(q=>[q.id,mix(keysFor(q))]));
+        saveState();renderAll();
+      };
+      document.getElementById('btn-shuffle').addEventListener('click', () => {
+        clearTimeout(autoTimer);
+        state.shuffle = !state.shuffle;
+        state.questionOrder=state.shuffle?mix(QUESTIONS.map(q=>q.id)):null;
+        saveState();
+        rebuildList(false);
+        renderAll();
+      });
+      document.getElementById('timer-pill').addEventListener('click', () => {
+        timerRunning = !timerRunning;
+      });
+      document.getElementById('btn-redo').addEventListener('click', () => {
+        if (!state.answers[q.id]) return;
+        delete state.answers[q.id];
+        saveState();
+        updateTopProgress();
+        renderFilters();
+        renderQuizCard();
+      });
+
+      updateBottomBar();
+    }
+
+    function selectOption(q, key) {
+      if (autoTimer) clearTimeout(autoTimer);
+      if(!q[key.toLowerCase()]) return; state.answers[q.id] = key;
+      saveState();
+      updateTopProgress();
+      renderFilters();
+      renderQuizCard();
+
+      if (state.autoNext && currentIndex < currentList.length - 1) {
+        autoTimer = setTimeout(() => {
+          currentIndex++;
+          saveState();
+          renderQuizCard();
+        }, 900);
+      }
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarks.indexOf(id);
+      if (idx >= 0) state.bookmarks.splice(idx, 1);
+      else state.bookmarks.push(id);
+      saveState();
+      renderFilters();
+      if (state.mode === 'quiz') renderQuizCard();
+      else renderReviewList();
+    }
+
+    function renderReviewList() {
+      const kw = document.getElementById('search-input').value.trim().toLowerCase();
+      const box = document.getElementById('review-list');
+      const items = currentList.filter(q => {
+        if (!kw) return true;
+        const hay = `${q.id} ${q.q} ${q.a} ${q.b} ${q.c} ${q.d}`.toLowerCase();
+        return hay.includes(kw);
+      });
+
+      document.getElementById('review-count').textContent = `${items.length} 題`;
+
+      if (items.length === 0) {
+        box.innerHTML = `<div class="review-card" style="text-align:center;color:var(--text-muted);">找不到符合條件的題目。</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(q => {
+        const isBm = state.bookmarks.includes(q.id);
+        const showAns = state.reviewExpanded[q.id] !== undefined
+          ? state.reviewExpanded[q.id]
+          : state.showReviewAnswers;
+        return `
+          <article class="review-card">
+            <div class="review-head">
+              <div class="meta-left">
+                <span class="badge">第${q.ch}章</span>
+                <span class="badge badge-id">#${q.id}</span>
+                ${q.hasImg ? `<span class="badge badge-img">原題含附圖</span>` : ''}
+              </div>
+              <div class="meta-right">
+                <button class="btn-chip" data-rev-toggle="${q.id}">${showAns ? '隱藏答案' : '顯示答案'}</button>
+                <button class="btn-chip ${isBm ? 'active' : ''}" data-rev-bm="${q.id}">${isBm ? '★' : '☆'}</button>
+              </div>
+            </div>
+            <div class="review-q" data-rev-jump="${q.id}">${esc(q.q)}${q.img?'<img style="display:block;max-width:100%;margin:12px auto" alt="附圖" src="'+q.img+'">':''}</div>
+            <div class="review-opts">
+              ${keysFor(q).map(k => `
+                <div class="review-opt ${showAns && k === q.ans ? 'is-ans' : ''}">
+                  <strong>${labelFor(q,k)}.</strong> ${esc(getOpt(q, k))}
+                </div>`).join('')}
+            </div>
+          </article>`;
+      }).join('');
+
+      box.querySelectorAll('[data-rev-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.dataset.revToggle);
+          const cur = state.reviewExpanded[id] !== undefined ? state.reviewExpanded[id] : state.showReviewAnswers;
+          state.reviewExpanded[id] = !cur;
+          renderReviewList();
+        });
+      });
+      box.querySelectorAll('[data-rev-bm]').forEach(btn => {
+        btn.addEventListener('click', () => toggleBookmark(Number(btn.dataset.revBm)));
+      });
+      box.querySelectorAll('[data-rev-jump]').forEach(el => {
+        el.addEventListener('click', () => {
+          const id = Number(el.dataset.revJump);
+          const idx = currentList.findIndex(q => q.id === id);
+          if (idx >= 0) {
+            currentIndex = idx;
+            state.currentId = id;
+            state.mode = 'quiz';
+            saveState();
+            renderAll();
+            window.scrollTo({ top: 0 });
+          }
+        });
+      });
+    }
+
+    function renderJumpGrid() {
+      const bm = new Set(state.bookmarks);
+      const grid = document.getElementById('jump-grid');
+      grid.innerHTML = currentList.map((q, idx) => {
+        const ua = state.answers[q.id];
+        const cls = [
+          'jump-tile',
+          ua && state.hide ? 'picked' : ua ? (ua === q.ans ? 'ok' : 'err') : '',
+          bm.has(q.id) ? 'bm' : '',
+          idx === currentIndex ? 'cur' : ''
+        ].join(' ');
+        return `<button class="${cls}" data-jidx="${idx}">${q.id}</button>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-jidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentIndex = Number(btn.dataset.jidx);
+          state.currentId = currentList[currentIndex].id;
+          saveState();
+          renderQuizCard();
+          document.getElementById('jump-modal').classList.add('hidden');
+          window.scrollTo({ top: 0 });
+        });
+      });
+    }
+
+    function renderStats() {
+      const calc = (arr) => {
+        const ans = arr.filter(q => state.answers[q.id]);
+        const ok = ans.filter(q => state.answers[q.id] === q.ans);
+        const err = ans.filter(q => state.answers[q.id] !== q.ans);
+        const pct = ans.length === 0 ? 0 : Math.round((ok.length / ans.length) * 100);
+        return { total: arr.length, ans: ans.length, ok: ok.length, err: err.length, pct };
+      };
+      const all = calc(QUESTIONS);
+      const ch1 = calc(QUESTIONS.filter(q => q.ch === 1));
+      const ch2 = calc(QUESTIONS.filter(q => q.ch === 2));
+      const ch3 = calc(QUESTIONS.filter(q => q.ch === 3));
+      const ch4 = calc(QUESTIONS.filter(q => q.ch === 4));
+      const ch5 = calc(QUESTIONS.filter(q => q.ch === 5));
+      const ch6 = calc(QUESTIONS.filter(q => q.ch === 6));
+      const ch7 = calc(QUESTIONS.filter(q => q.ch === 7));
+
+      document.getElementById('reset-confirm').classList.add('hidden');
+      document.getElementById('btn-only-wrong').disabled = all.err === 0;
+
+      document.getElementById('stats-body').innerHTML = `
+        <div class="stat-grid">
+          <div class="stat-box"><div class="lbl">已答</div><div class="num" style="color:var(--accent);">${all.ans}</div></div>
+          <div class="stat-box"><div class="lbl">答對</div><div class="num" style="color:var(--correct-text);">${all.ok}</div></div>
+          <div class="stat-box"><div class="lbl">答錯</div><div class="num" style="color:var(--wrong-text);">${all.err}</div></div>
+          <div class="stat-box"><div class="lbl">正確率</div><div class="num">${all.pct}%</div></div>
+        </div>
+
+
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第1章 真空基礎與氣體性質</span><span>${ch1.ans}/${ch1.total}・${ch1.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch1.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第2章 真空幫浦</span><span>${ch2.ans}/${ch2.total}・${ch2.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch2.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第3章 真空計與壓力量測</span><span>${ch3.ans}/${ch3.total}・${ch3.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch3.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第4章 真空材料與元件</span><span>${ch4.ans}/${ch4.total}・${ch4.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch4.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第5章 真空系統與抽氣管路</span><span>${ch5.ans}/${ch5.total}・${ch5.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch5.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第6章 真空測漏與故障診斷</span><span>${ch6.ans}/${ch6.total}・${ch6.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch6.pct}%;"></div></div>
+        </div>
+        <div class="ch-bar">
+          <div class="ch-bar-top"><span>第7章 光學薄膜、鍍膜與電漿</span><span>${ch7.ans}/${ch7.total}・${ch7.pct}%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${ch7.pct}%;"></div></div>
+        </div>
+        <div style="text-align:right;font-size:0.84rem;color:var(--text-muted);font-weight:600;margin-top:6px;">
+          累計計時：${fmtTime(state.elapsedSec)}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const isQuiz = state.mode === 'quiz';
+      document.getElementById('mode-quiz').classList.toggle('active', isQuiz);
+      document.getElementById('mode-review').classList.toggle('active', !isQuiz);
+      document.getElementById('quiz-view').classList.toggle('hidden', !isQuiz);
+      document.getElementById('review-view').classList.toggle('hidden', isQuiz);
+
+      updateTopProgress();
+      renderFilters();
+      if (isQuiz) renderQuizCard();
+      else renderReviewList();
+      updateBottomBar();
+    }
+
+    // =========================================================================
+    // 事件綁定
+    // =========================================================================
+    document.querySelectorAll('button[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.theme = btn.dataset.theme;
+        saveState();
+        applyAppearance();
+      });
+    });
+
+    document.querySelectorAll('button[data-size]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.size = btn.dataset.size;
+        saveState();
+        applyAppearance();
+      });
+    });
+
+    document.getElementById('mode-quiz').addEventListener('click', () => {
+      state.mode = 'quiz';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('mode-review').addEventListener('click', () => {
+      state.mode = 'review';
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      if (currentIndex > 0) {
+        if (autoTimer) clearTimeout(autoTimer);
+        currentIndex--;
+        saveState();
+        renderQuizCard();
+        window.scrollTo({ top: 0 });
+      }
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (currentIndex < currentList.length - 1) {
+        if (autoTimer) clearTimeout(autoTimer);
+        currentIndex++;
+        saveState();
+        renderQuizCard();
+        window.scrollTo({ top: 0 });
+      }
+    });
+
+    document.getElementById('btn-auto-next').addEventListener('click', () => {
+      state.autoNext = !state.autoNext;
+      saveState();
+      updateBottomBar();
+    });
+
+    document.getElementById('btn-jump-open').addEventListener('click', () => {
+      renderJumpGrid();
+      document.getElementById('jump-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-stats').addEventListener('click', () => {
+      renderStats();
+      document.getElementById('stats-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-only-wrong').addEventListener('click', () => {
+      state.filter = 'wrong';
+      state.mode = 'quiz';
+      saveState();
+      rebuildList(false);
+      renderAll();
+      document.getElementById('stats-modal').classList.add('hidden');
+    });
+
+    document.getElementById('btn-ask-reset').addEventListener('click', () => {
+      document.getElementById('reset-confirm').classList.remove('hidden');
+    });
+    document.getElementById('btn-reset-no').addEventListener('click', () => {
+      document.getElementById('reset-confirm').classList.add('hidden');
+    });
+    document.getElementById('btn-reset-yes').addEventListener('click', () => {
+      state.answers = {};
+      state.bookmarks = [];
+      state.elapsedSec = 0;
+      saveState();
+      rebuildList(false);
+      renderAll();
+      document.getElementById('stats-modal').classList.add('hidden');
+    });
+
+    document.getElementById('search-input').addEventListener('input', renderReviewList);
+
+    document.getElementById('btn-expand-ans').addEventListener('click', () => {
+      state.showReviewAnswers = true;
+      state.reviewExpanded = {};
+      saveState();
+      renderReviewList();
+    });
+
+    document.getElementById('btn-hide-ans').addEventListener('click', () => {
+      state.showReviewAnswers = false;
+      state.reviewExpanded = {};
+      saveState();
+      renderReviewList();
+    });
+
+    document.getElementById('btn-scroll-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById(btn.dataset.close).classList.add('hidden');
+      });
+    });
+
+    document.querySelectorAll('.modal-backdrop').forEach(bg => {
+      bg.addEventListener('click', e => {
+        if (e.target === bg) bg.classList.add('hidden');
+      });
+    });
+
+    // 鍵盤快捷鍵
+    document.addEventListener('keydown', e => {
+      if (state.mode !== 'quiz') return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (currentList.length === 0) return;
+
+      const k = e.key.toUpperCase();
+      const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', 'A': 'A', 'B': 'B', 'C': 'C', 'D': 'D' };
+      if (map[k]) {
+        e.preventDefault();
+        const q=currentList[currentIndex]; const key=keysFor(q)["ABCD".indexOf(map[k])]; if(key) selectOption(q,key);
+      } else if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        e.preventDefault();
+        currentIndex--;
+        saveState();
+        renderQuizCard();
+      } else if ((e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') && currentIndex < currentList.length - 1) {
+        e.preventDefault();
+        currentIndex++;
+        saveState();
+        renderQuizCard();
+      } else if (k === 'S') {
+        e.preventDefault();
+        toggleBookmark(currentList[currentIndex].id);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAppearance();
+      rebuildList(true);
+      renderAll();
+      startTimer();
+    });
+  </script>
+</body>
+</html>
