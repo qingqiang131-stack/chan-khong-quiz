@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="zh-Hant" data-theme="light" data-font="lg">
 <head>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./logo.svg">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="theme-color" content="#05599b">
+<meta name="apple-mobile-web-app-title" content="Chân Không">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>
+let installEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e});
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(console.error);
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>真空技術 424 題全範圍總複習</title>
@@ -1145,11 +1156,31 @@
 @media(max-width:780px){.setup{grid-template-columns:1fr;gap:18px}#chapters button{padding:11px}#chapters strong{font-size:15px}#chapters{gap:8px}#chapters small{font-size:12px}#settings{padding:16px}.brand{flex-wrap:wrap}}
 </style>
 <section id="home" lang="vi">
-<div class="kicker">真空技術　 /　 115 年度題庫</div>
+<style>
+.appRow{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.appRow img{border-radius:14px}
+#home #install{margin-left:auto;display:flex;align-items:center;gap:7px;background:var(--bg-card);color:var(--accent);border:1px solid var(--accent-border);padding:9px 13px;font-size:14px;border-radius:24px;font-weight:650;white-space:nowrap}
+#home #install[hidden]{display:none}
+#instructions{background:var(--bg-card);padding:18px;border-radius:15px;border:1px solid var(--border);margin:16px 0}
+#instructions p+p{margin-top:8px}
+#countRow{display:flex;gap:6px;align-items:stretch;margin-bottom:6px}
+#home #countRow button,#home #qty{font-size:15px;color:var(--text);background:var(--bg-subtle);border:1px solid var(--border-strong);border-radius:9px;padding:10px 8px;min-width:0}
+#home #qty{width:72px;flex:1;cursor:text}
+#home #countRow button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+#countRow button:disabled{opacity:.4}
+#home #qtyHint{display:block;line-height:1.45;font-size:13px}
+@media(max-width:520px){.appRow .kicker{font-size:11px;letter-spacing:1px}.appRow{gap:8px}.appRow img{width:42px;height:42px}#home #install{font-size:13px;padding:8px}}
+</style>
+<div class="appRow"><img src="icon-180.png" width="54" height="54" alt=""><div class="kicker">真空技術　 /　 115 年度題庫</div>
+<button id="install"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Cài ứng dụng</button></div>
+<div id="instructions" hidden><p><b>iPhone</b> · Mở bằng Safari → Chia sẻ → Thêm vào Màn hình chính → Mở dưới dạng ứng dụng web → Thêm.</p><p><b>Android</b> · Mở bằng Chrome → ⋮ → Thêm vào màn hình chính → Cài đặt.</p></div>
 <h1>Ôn thi kỹ thuật chân không</h1>
 <p>7 chương · 424 câu hỏi tiếng Trung phồn thể</p>
 <div class="setup"><div><button id="allCh">Chọn tất cả</button><h2>Chọn chương</h2><div id="chapters"></div></div>
 <div id="settings"><h2>Thiết lập đề</h2>
+<label for="qty">Số câu thi</label>
+<div id="countRow"><button data-n="">Tất cả</button><button data-n="20">20</button><button data-n="50">50</button><button data-n="100">100</button><input type="number" id="qty" inputmode="numeric" min="1" step="1" placeholder="Khác" aria-label="Nhập số câu"></div>
+<small id="qtyHint"></small>
 <label for="sortBy">Thứ tự câu hỏi</label>
 <select id="sortBy"><option value="up">Tăng dần theo số câu</option><option value="down">Giảm dần theo số câu</option><option value="random">Ngẫu nhiên</option><option value="manual">Tự nhập thứ tự</option></select>
 <div id="custom" hidden><label for="manual">Số câu gốc</label><input id="manual" placeholder="Ví dụ 23, 31, 42-45"><small>Chỉ lấy các câu thuộc chương đã chọn trong khoảng bạn nhập.</small></div>
@@ -1412,7 +1443,11 @@
         } catch (e) {}
       }
 
-      function saveState() { safeSet(STORAGE_KEY, JSON.stringify(state)); }
+      let practice=null;
+function saveState() {
+ safeSet(STORAGE_KEY, JSON.stringify(practice?{...state,...practice}:state));
+ if(practice)safeSet(STORAGE_KEY+'_test',JSON.stringify({ids:scopeIds,answers:state.answers,layouts,elapsed:state.elapsedSec}));
+}
 
       let activeList = [];
       let currentIndex = 0;
@@ -1464,6 +1499,20 @@ let scopeIds=ORIGINAL_IDS,layouts={},pendingIds=[];
 function orderOf(q){return layouts[q.id]||q.opts.map((_,i)=>i)}
 function letter(q,i){return LETTERS[orderOf(q).indexOf(i)]}
 function fig(q){const im=new Image();im.src=images[q.id];im.alt='Q'+q.id;im.style='display:block;max-width:100%;max-height:52vh;margin:12px auto;background:white;object-fit:contain';return im}
+const qty=el("qty"),installBtn=el("install");
+installBtn.hidden=matchMedia("(display-mode: standalone)").matches||!!navigator.standalone;
+installBtn.onclick=async()=>{
+ if(!installEvent){el("instructions").hidden=!el("instructions").hidden;return}
+ const evt=installEvent;installEvent=null;await evt.prompt();
+};
+window.addEventListener("appinstalled",()=>{installBtn.hidden=true;el("instructions").hidden=true});
+const presets=document.querySelectorAll("#countRow button");
+function setCount(){
+ if(qty.value && el("sortBy").value!=="manual")el("sortBy").value="random";
+ prepare();
+}
+qty.oninput=setCount;
+presets.forEach(b=>b.onclick=()=>{qty.value=b.dataset.n;setCount()});
 function prepare(){
  const type=el("sortBy").value,ids=ORIGINAL_IDS.filter(id=>sel.has(Q_MAP[id].ch));
  el("custom").hidden=type!=="manual";
@@ -1483,13 +1532,20 @@ function prepare(){
  }
  pendingIds=[...pick];
  }
+ const total=pendingIds.length,limited=qty.value!=="",n=limited?Number(qty.value):total;
+ qty.max=total||424;
+ presets.forEach(b=>{b.disabled=!!b.dataset.n && sel.size>0 && +b.dataset.n>total;b.setAttribute("aria-pressed",String(qty.value===b.dataset.n))});
+ if(qty.validity.badInput||limited&&(!Number.isInteger(n)||n<1))msg="Hãy nhập số nguyên lớn hơn 0.";
+ else if(!msg&&sel.size&&n>total)msg="Chỉ có "+total+" câu phù hợp. Hãy giảm số câu hoặc chọn thêm chương.";
+ el("qtyHint").textContent=limited?(type==="manual"?"Lấy các câu đầu theo thứ tự đã nhập.":"Rút ngẫu nhiên, không trùng từ "+total+" câu. Thứ tự hiển thị tùy chọn bên dưới."):"Làm toàn bộ hoặc nhập số câu để tạo đề ngẫu nhiên.";
  el("err").textContent=msg;
- el("summary").textContent=sel.size?sel.size+" chương · "+(msg?0:pendingIds.length)+" câu":"Hãy chọn ít nhất một chương";
+ el("summary").textContent=sel.size?sel.size+" chương · "+(msg?0:n)+" câu":"Hãy chọn ít nhất một chương";
  el("begin").disabled=!!msg||!pendingIds.length;
  el("allCh").textContent=sel.size===7?"Bỏ chọn tất cả":"Chọn tất cả";
  document.querySelectorAll("#chapters button").forEach((b,i)=>b.setAttribute("aria-pressed",sel.has(i+1)));
 }
 function homePage(){
+ if(practice){Object.assign(state,practice);practice=null;saveState()}
  clearAutoTimer();exam.hidden=true;home.hidden=false;window.scrollTo(0,0);
  el("blind").checked=state.hideAnswers;el("autoGo").checked=state.autoNext;
  el("chapters").replaceChildren();
@@ -1515,6 +1571,17 @@ el("scoreNow").onclick=()=>{
 el("begin").onclick=()=>{
  prepare();if(el("begin").disabled)return;
  scopeIds=pendingIds.slice();layouts={};peekedIds.clear();
+ if(qty.value){
+  const n=Number(qty.value);
+  if(el("sortBy").value==="manual")scopeIds=scopeIds.slice(0,n);
+  else if(n<scopeIds.length){
+   const drawn=new Set(fisherYates(scopeIds).slice(0,n));
+   scopeIds=scopeIds.filter(id=>drawn.has(id));
+  }
+  practice={answers:state.answers,elapsedSec:state.elapsedSec};
+  state.answers={};state.elapsedSec=0;timerRunning=true;
+ }
+ el("btn-timer").textContent=fmtTime(state.elapsedSec);
  if(mix.checked)scopeIds.forEach(id=>layouts[id]=fisherYates(Q_MAP[id].opts.map((_,i)=>i)));
  state.mode="quiz";state.filter="all";state.hideAnswers=el("blind").checked;state.autoNext=el("autoGo").checked;
  state.isShuffled=el("sortBy").value==="random";state.shuffledIds=state.isShuffled?fisherYates(scopeIds):null;
